@@ -35,7 +35,7 @@ Antes, todo lo referente a rutas quedaba amontonado en un solo `urls.py`, lo cua
 
 ### Comparativa (Antes vs Después)
 
-# Código ANTES del cambio:
+### Código ANTES del cambio:
 ```python
 urlpatterns = [`
     `path('admin/', admin.site.urls),`
@@ -67,7 +67,7 @@ urlpatterns = [`
 `] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
 
-# Código DESPUÉS:
+## Código DESPUÉS:
 
 > urls.py principal
 ```python
