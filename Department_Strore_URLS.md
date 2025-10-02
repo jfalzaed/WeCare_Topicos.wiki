@@ -1,7 +1,3 @@
-# Department-Store URLs Pattern
-
-***
-
 ## Contexto - ¿Qué es?
 El patrón **Department-Store URLs** consiste en organizar las rutas del proyecto para que estás tengan una estructura en `capas`, es decir, que vaya desde el `departamento` hasta el `item` específico, así, se comportan envolviendo cada url con un área general, una sub área y un item, así como se ilustra en la siguiente imagen: 
 <img width="1188" height="100" alt="image" src="https://github.com/user-attachments/assets/5766de23-24c4-4e8f-a58c-aeb4c9eb0e9d" />
