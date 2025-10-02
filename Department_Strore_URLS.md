@@ -67,11 +67,9 @@ urlpatterns = [`
     `path('comentario/<int:comentario_id>/like/', Forum_views.like_toggle, name='like-toggle'),`
     `path('reminder/edit/<int:reminder_id>/', appointment_views.edit_reminder, name='edit_reminder'),`
     `path('reminder/delete/<int:reminder_id>/', appointment_views.delete_reminder, name='delete_reminder'),
+
+`] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 ```
-
-
-
-`] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)`python
 
 # Código DESPUÉS:
 
@@ -89,8 +87,9 @@ urlpatterns = [`
 
 > urls.py desglosados por aplicación
 
-`app_name = "Forum"`
 ```python
+`app_name = "Forum"`
+
 urlpatterns = [`
     `path('create/', views.comentario_create, name='crear-comentario'),                          # /forum/comments/create/`
     `path('edit/<int:id>/', views.comentario_edit, name='editar-comentario'),                    # /forum/comments/edit/1/`
