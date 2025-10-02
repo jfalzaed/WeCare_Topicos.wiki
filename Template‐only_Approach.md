@@ -27,14 +27,14 @@ Por eso, nos pareció interesante implementar el patrón de  el **Template-only 
 - **Mejor experiencia de usuario:** Siempre se ve claramente en qué parte del sitio estás.
 - **Consistencia visual:** La barra luce igual en cualquier sección.
 
-## Implementación para mi caso:
-- Usé una variable ( active_link) para indicar la opción activa.
-- En cada página, se incluyo el navbar pasando el valor adecuado con {% with active_link="..." %}.
-- Ajusté el CSS para que .active resalte bien (esto fue clave cuando debido a el menú tipo dropdown).
-
 ---
 
 ## Implementación
+
+## Descripción:
+- Usé una variable ( active_link) para indicar la opción activa.
+- En cada página, se incluyo el navbar pasando el valor adecuado con {% with active_link="..." %}.
+- Ajusté el CSS para que .active resalte bien (esto fue clave cuando debido a el menú tipo dropdown).
 
 ### ¿Qué había antes?
 
