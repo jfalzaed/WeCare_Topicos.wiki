@@ -40,8 +40,8 @@ Antes, todo lo referente a rutas quedaba amontonado en un solo `urls.py`, lo cua
 ### Comparativa (Antes vs Después)
 
 # Código ANTES del cambio:
-
-`urlpatterns = [`
+```python
+urlpatterns = [`
     `path('admin/', admin.site.urls),`
     `path('', Account_views.home, name='home'),`
     `path('fillAppointment/', appointment_views.form, name='fill_appointment'),`
@@ -66,7 +66,8 @@ Antes, todo lo referente a rutas quedaba amontonado en un solo `urls.py`, lo cua
     `path('comentario/favorito/<int:comentario_id>/', Forum_views.favorite, name='marcar-favorito'),`
     `path('comentario/<int:comentario_id>/like/', Forum_views.like_toggle, name='like-toggle'),`
     `path('reminder/edit/<int:reminder_id>/', appointment_views.edit_reminder, name='edit_reminder'),`
-    `path('reminder/delete/<int:reminder_id>/', appointment_views.delete_reminder, name='delete_reminder'),`
+    `path('reminder/delete/<int:reminder_id>/', appointment_views.delete_reminder, name='delete_reminder'),
+```
 
 
 
@@ -75,21 +76,22 @@ Antes, todo lo referente a rutas quedaba amontonado en un solo `urls.py`, lo cua
 # Código DESPUÉS:
 
 > urls.py principal
-
-`urlpatterns = [`
+```python
+urlpatterns = [`
     `path('admin/', admin.site.urls),`
     `path('accounts/', include('Account.urls')),              # Incluye las URLs de la app Account`
     `path('appointments/', include('appointment.urls')),     # Incluye las URLs de la app Appointment`
     `path('emergency/', include('emergency.urls')),          # Incluye las URLs de la app Emergency`
     `path('forum/comments/', include('Forum.urls')),         # Incluye las URLs de la app Forum`
     `path('library/', include('library.urls')),              # Incluye las URLs de la app Library`
-`] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)`python
+`] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
 
 > urls.py desglosados por aplicación
 
 `app_name = "Forum"`
-
-`urlpatterns = [`
+```python
+urlpatterns = [`
     `path('create/', views.comentario_create, name='crear-comentario'),                          # /forum/comments/create/`
     `path('edit/<int:id>/', views.comentario_edit, name='editar-comentario'),                    # /forum/comments/edit/1/`
     `path('delete/<int:id>/', views.comentario_delete, name='eliminar-comentario'),              # /forum/comments/delete/1/`
@@ -100,10 +102,13 @@ Antes, todo lo referente a rutas quedaba amontonado en un solo `urls.py`, lo cua
     `path('search/', views.buscar_comentario, name='buscar-comentario'),                         # /forum/comments/search/`
     `path('detail/<int:id>/', views.detalle_comentario, name='detalle-comentario'),              # /forum/comments/1/`
     `path('', views.comentarios_view, name='comentarios'),                                       # /forum/comments/`
-`]`python
+`]
+```
 
 > Llamada de las urls
-`{% url 'Forum:crear-comentario' %}`html
+```html
+{% url 'Forum:crear-comentario' %}
+```
 
 ## Notas adicionales
 
