@@ -289,4 +289,3 @@ La aplicación del patrón **Command** en el módulo Forum ha resultado en:
 | **Reutilización** | Imposible fuera de vistas | Comandos reutilizables en cualquier contexto |
 | **Extensibilidad** | Modificar vistas existentes | Agregar nuevos comandos sin tocar vistas |
 
-El patrón Command ha transformado el código de un enfoque procedural acoplado a una arquitectura orientada a objetos flexible y mantenible, preparando el sistema para futuras mejoras como sistemas de auditoría, undo/redo, y procesamiento asíncrono de comandos.
