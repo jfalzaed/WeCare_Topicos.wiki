@@ -39,7 +39,7 @@ Por eso, nos pareció interesante implementar el patrón de  el **Template-only 
 ### ¿Qué había antes?
 
 > Navbar
-```python
+```django
 <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-custom-purple rounded-box w-64">
           <li><a class="navbar-brand" href="{% url 'home' %}">About Us</a></li>
           <li><a class="navbar-brand" href="{% url 'comentarios' %}">Forum</a></li>
@@ -63,3 +63,40 @@ Por eso, nos pareció interesante implementar el patrón de  el **Template-only 
 ```
 
 ### ¿Qué agregamos?
+
+> Navbar
+```django
+<ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-custom-purple rounded-box w-64">
+          <li><a class="navbar-brand{% if active_link == 'about' %} active{% endif %}" href="{% url 'Account:home' %}">About Us</a></li>
+          <li><a class="navbar-brand{% if active_link == 'comments' %} active{% endif %}" href="{% url 'Forum:comentarios' %}">Forum</a></li>
+          <li><a class="navbar-brand{% if active_link == 'emergency' %} active{% endif %}" href="{% url 'emergency:emergency' %}">Emergency Lines</a></li>
+          <li><a class="navbar-brand{% if active_link == 'library' %} active{% endif %}" href="{% url 'library:library' %}">Library</a></li>
+          <li><a class="navbar-brand{% if active_link == 'statistics' %} active{% endif %}" href="{% url 'library:statistics' %}">Statistics</a></li>
+          {% if user.is_authenticated %}
+          <li><a class="navbar-brand{% if active_link == 'create-comment' %} active{% endif %}" href="{% url 'Forum:crear-comentario' %}">Create a Publication</a></li>
+          <li><a class="navbar-brand{% if active_link == 'fill-appointment' %} active{% endif %}" href="{% url 'appointment:fill_appointment' %}">Request an Appointment</a></li>
+          <li><a class="navbar-brand{% if active_link == 'create-reminder' %} active{% endif %}" href="{% url 'appointment:create_reminder' %}">Create a Reminder</a></li>
+          {% else %}
+          <li><a class="navbar-brand{% if active_link == 'login' %} active{% endif %}" href="{% url 'Account:login' %}">Login</a></li>
+          <li><a class="navbar-brand{% if active_link == 'register' %} active{% endif %}" href="{% url 'Account:register' %}">Register</a></li>
+          {% endif %}
+        </ul>
+```
+> base.html
+```django
+{% block navbar %}{% endblock %}
+```
+
+> Implementación específica en los templates
+```django
+{% extends 'base.html' %}
+{% block navbar %}
+  {% with active_link="library" %}
+    {% include 'componets/navbar/nav.html' with active_link=active_link %}
+  {% endwith %}
+{% endblock %}
+```
+## Conclusiones
+El uso del Template-only Approach en la navbar simplificó mucho la actualización y mantenimiento del código, y, sobre todo, mejoró la experiencia del usuario al dejar siempre claro en qué sección se encuentra.
+
+Esto generó una navegación más intuitiva y un proyecto mucho más profesional y ordenado, cumpliendo con el principio DRY.
